@@ -32,7 +32,9 @@ The static deck is the authoring source; the builder is generated from it.
 2. Re-run the acceptance tests before anything else — `document.fonts.check`
    **and** a width comparison against `serif`, then `scrollHeight - 1080 === 0`
    on every slide, then the `.pg` sequence. Fonts that failed to load make every
-   other measurement meaningless.
+   other measurement meaningless. The same run also asserts that every slide has
+   speaker notes, that each ends with a `Sources:` line, that no note references
+   a slide by position or number, and that no em dash has crept back in.
 3. Regenerate the single-file deck, the builder and the PDF.
 4. Copy the three into `/deck/`, `/builder/`, the PDF at root, and freeze a copy
    under `/v/<newdate>/`.
@@ -48,6 +50,19 @@ Two traps that have already cost hours, both written up in the project's
   `localStorage` and the engine swallows the error, so edits appear to save and
   never do — and a `file://` webfont is blocked from an http page, which silently
   puts every geometry measurement on fallback metrics.
+
+## House rules that the tests enforce
+
+- **Notes travel with the slide.** `data-speaker-notes` is an attribute on the
+  `<section>`, so reordering, hiding or deleting a slide moves or removes its
+  notes and its attribution with it. Nothing needs re-syncing by hand.
+- **Never write a note that names a position** ("the slide before", "slide 12").
+  A note that references position breaks silently the first time the deck is
+  reordered, which is the one thing the builder makes easy.
+- **A duplicated slide inherits its source line.** Duplicating for a new purpose
+  means rewriting both the notes and the `Sources:` line.
+- **No em dashes.** Colon where what follows explains what precedes, comma for a
+  parenthetical, `|` for a label and its value.
 
 ## Note on visibility
 
