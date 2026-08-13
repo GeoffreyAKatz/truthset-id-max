@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en" data-pal="b">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ID Max — 2026 GTM Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{--type-display:104px;--type-title:76px;--type-sub:44px;--type-body:34px;--type-small:28px;--type-label:24px;--type-stat:132px;--pad-x:128px;--pad-top:104px;--pad-bottom:92px;--gap-head:44px;--gap-item:24px}
+/* ---- palette A · Verified Blue ---- */
+html[data-pal="a"] .s{--bg:#04060d;--bg2:#0a1020;--bg3:#0f1728;--line:#1b2942;--ink:#fff;--muted:#93a2c0;--dim:#5d6b86;--accent:#1b6dff;--accent2:#5b9bff;--pos:#35d07f;--glow:rgba(27,109,255,.32)}
+html[data-pal="a"] .s.light{--bg:#f5f8fd;--bg2:#fff;--bg3:#e8eef9;--line:#ccd8ec;--ink:#08142b;--muted:#3f5170;--dim:#7385a3;--accent:#0f4fc4;--accent2:#1b6dff;--pos:#0f7a5a;--glow:rgba(15,79,196,.17)}
+/* ---- palette B · Deep Teal ---- */
+html[data-pal="b"] .s{--bg:#03121c;--bg2:#062030;--bg3:#08293c;--line:#124a63;--ink:#fff;--muted:#8fb2c2;--dim:#5c8296;--accent:#1b87c9;--accent2:#4fc6ea;--pos:#2fbf8f;--glow:rgba(27,135,201,.3)}
+html[data-pal="b"] .s.light{--bg:#f2f8fb;--bg2:#fff;--bg3:#e4eef4;--line:#c7dbe6;--ink:#052635;--muted:#3d6376;--dim:#7593a4;--accent:#064671;--accent2:#1b87c9;--pos:#0f7a5a;--glow:rgba(6,70,113,.2)}
+/* ---- palette C · Signal ---- */
+html[data-pal="c"] .s{--bg:#05070c;--bg2:#0b0f19;--bg3:#101724;--line:#1f2735;--ink:#fff;--muted:#8f98ad;--dim:#5b6478;--accent:#2a6bff;--accent2:#d4f24a;--pos:#d4f24a;--glow:rgba(42,107,255,.28)}
+html[data-pal="c"] .s.light{--bg:#f6f7f4;--bg2:#fff;--bg3:#eceee6;--line:#d5d8cc;--ink:#0d1117;--muted:#464f5e;--dim:#77808f;--accent:#1c46b8;--accent2:#5c7a0a;--pos:#5c7a0a;--glow:rgba(28,70,184,.15)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#03121c}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+deck-stage:not(:defined){visibility:hidden}
+a{color:var(--accent2);text-decoration:none}
+a:hover{color:var(--ink)}
+/* look switcher */
+#looks{position:fixed;top:14px;right:16px;z-index:200;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(8,20,30,.72);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#looks button{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:0;background:transparent;color:rgba(255,255,255,.62);cursor:pointer;transition:.16s}
+#looks button:hover{color:#fff}
+#looks button[aria-pressed="true"]{background:#fff;color:#0b1622}
+@media print{#looks{display:none}}
+/* slide base — every slide is top-anchored: head block, then content */
+.s{background:var(--bg);color:var(--ink);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column;overflow:hidden;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:var(--type-body);line-height:1.45}
+.s .glow{position:absolute;inset:0;background:radial-gradient(46% 62% at 82% 44%,var(--glow),transparent 70%);pointer-events:none}
+/* light slides get the same ambient depth: a deep-teal wash off the top-right and a cool shadow rising from the base */
+.s.light{background:radial-gradient(118% 86% at 92% 4%,color-mix(in oklab,var(--accent) 13%,transparent),transparent 58%),radial-gradient(86% 62% at 4% 104%,color-mix(in oklab,var(--accent) 9%,transparent),transparent 62%),var(--bg)}
+.s.light .glow{background:radial-gradient(50% 66% at 80% 42%,var(--glow),transparent 68%)}
+.head{display:flex;flex-direction:column;gap:var(--gap-item);margin-bottom:var(--gap-head);flex:0 0 auto}
+.mono{font-family:'JetBrains Mono',monospace}
+.eb{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2)}
+.ti{font-size:var(--type-title);font-weight:800;letter-spacing:-.03em;line-height:1.03;margin:0}
+.disp{font-size:var(--type-display);font-weight:800;letter-spacing:-.035em;line-height:.99;margin:0}
+.hl{color:var(--accent)}
+.rule{width:132px;height:5px;background:var(--accent);border-radius:3px;flex:0 0 auto}
+.lede{font-size:var(--type-sub);font-weight:300;color:var(--muted);line-height:1.28;margin:0;max-width:26ch}
+.body{font-size:var(--type-body);color:var(--muted);line-height:1.45;margin:0}
+.sm{font-size:var(--type-small);color:var(--dim);line-height:1.4;margin:0}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
+.cols.l{grid-template-columns:0.85fr 1.15fr}
+.col{display:flex;flex-direction:column;gap:var(--gap-item);min-height:0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:24px 30px;display:flex;flex-direction:column;gap:14px}
+.card.lit{border-color:color-mix(in oklab,var(--accent) 60%,var(--line));background:color-mix(in oklab,var(--accent) 8%,var(--bg2))}
+.ch{font-size:var(--type-sub);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.ch.sm2{font-size:var(--type-body);line-height:1.15}
+.cs{font-size:var(--type-small);color:var(--muted);line-height:1.38;margin:0}
+.stat{font-size:var(--type-stat);font-weight:800;letter-spacing:-.045em;line-height:.94;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat small{font-size:.42em;font-weight:700;letter-spacing:-.02em}
+.foot{margin-top:auto;display:flex;align-items:center;gap:28px;padding-top:32px;flex:0 0 auto}
+.foot .tag{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);letter-spacing:.3em;text-transform:uppercase;color:color-mix(in oklab,var(--accent2) 85%,transparent)}
+.foot .pg{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:var(--type-label);color:var(--dim)}
+/* rows */
+.rows{display:flex;flex-direction:column}
+.rows .r{padding:13px 0;border-bottom:1px solid var(--line);font-size:var(--type-small);color:var(--muted)}
+.rows .r.on{color:var(--ink);font-weight:600}
+.nrow{display:grid;grid-template-columns:88px 1fr;gap:32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.nrow .n{font-family:'JetBrains Mono',monospace;font-size:var(--type-small);color:var(--accent2)}
+.nrow .t{font-size:var(--type-body);font-weight:600;letter-spacing:-.01em}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:28px;align-content:start}
+.tl .stepn{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);color:var(--accent2);letter-spacing:.1em}
+.tl .bar{height:4px;background:linear-gradient(90deg,var(--accent),color-mix(in oklab,var(--accent) 30%,var(--bg3)));margin:18px 0 24px;border-radius:2px}
+.tl .st{font-size:var(--type-small);font-weight:700;line-height:1.2;margin-bottom:10px;min-height:68px}
+.tl .sd{font-size:var(--type-label);color:var(--muted);line-height:1.35;margin:0}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:var(--type-small)}
+th{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:left;font-weight:500;padding:0 24px 18px 0}
+td{padding:20px 24px 20px 0;border-top:1px solid var(--line);color:var(--muted);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:700;font-size:var(--type-body);letter-spacing:-.01em}
+th:last-child,td:last-child{padding-right:0}
+.pill{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);font-weight:700;letter-spacing:.06em;padding:6px 14px;border-radius:8px;background:var(--accent);color:#fff;white-space:nowrap}
+.pill.q{background:var(--bg3);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+/* comparison */
+.vs{display:grid;grid-template-columns:1fr 110px 1fr;align-items:start}
+.vs .arrow{display:grid;place-items:center;color:var(--accent);font-size:52px;padding-top:150px}
+.outcome{margin-top:24px;border-radius:14px;padding:22px;text-align:center;font-size:var(--type-small);font-weight:700}
+.outcome.dim{background:var(--bg3);color:var(--dim)}
+.outcome.on{background:var(--accent);color:#fff}
+.ico{width:70px;height:70px;border-radius:50%;border:1px solid color-mix(in oklab,var(--accent) 55%,var(--line));display:grid;place-items:center;color:var(--accent2);background:color-mix(in oklab,var(--accent) 9%,transparent);flex:0 0 auto}
+.ico svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.qgroup{display:flex;flex-direction:column;gap:18px}
+.qgroup .gl{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);padding-bottom:16px;border-bottom:2px solid var(--accent)}
+.qgroup .q{font-size:var(--type-body);font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0}
+.adopt{margin-top:32px;border-radius:16px;padding:24px 32px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:26px}
+.adopt .t{font-family:'JetBrains Mono',monospace;font-size:var(--type-body);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.adopt .d{font-family:'JetBrains Mono',monospace;font-size:var(--type-label);letter-spacing:.22em;text-transform:uppercase;opacity:.8;margin-left:auto}
+/* divider slides — same top anchor, numeral under the eyebrow */
+.dnum{font-family:'JetBrains Mono',monospace;font-size:var(--type-display);color:var(--accent);letter-spacing:.02em;line-height:1}
+/* ---- added for this deck ---- */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;align-items:start}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:start}
+.src{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.06em;color:var(--dim);line-height:1.4;margin:0}
+.flow{display:grid;grid-template-columns:1fr 62px 1.3fr 62px 1fr;align-items:stretch}
+.flow .arw{display:grid;place-items:center;color:var(--accent);font-size:44px}
+.step{background:color-mix(in oklab,var(--accent) 17%,var(--bg2));border:1px solid color-mix(in oklab,var(--accent) 42%,var(--line));border-radius:14px;padding:13px 18px;display:flex;flex-direction:column;gap:3px}
+.step .sn{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:700}
+.step .sx{font-size:var(--type-label);color:var(--muted);line-height:1.3;margin:0}
+.mbar{height:20px;border-radius:10px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:10px;background:var(--dim)}
+.mbar.on i{background:var(--accent)}
+.key{display:flex;flex-direction:column;gap:9px}
+.who{display:flex;flex-direction:column;gap:6px}
+.who .nm{font-size:var(--type-body);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.who .rl{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.08em;color:var(--accent2);line-height:1.35}
+table.tight td{padding-top:15px;padding-bottom:15px}
+.rowhead{min-height:79px}
+table.tighter td{padding-top:9px;padding-bottom:9px}
+</style>
+</head>
+<body>
+<div id="looks">
+<button data-p="a" aria-pressed="false">A · Verified</button>
+<button data-p="b" aria-pressed="true">B · Deep Teal</button>
+<button data-p="c" aria-pressed="false">C · Signal</button>
+</div>
+<deck-stage width="1920" height="1080">
+
+<section class="s" data-label="Title" data-speaker-notes="Truthset is bringing ID Max to market in Q4. This is the campaign that carries it: the market forces that make now the moment, the narrative, and the four engines that run for the whole quarter. Everything here builds on the GTM strategy Fabric wrote before the product had a name.">
+<div class="glow"></div>
+<truthset-mark h="52" word="var(--ink)" set="var(--accent)"></truthset-mark>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:var(--gap-item)">
+<div class="eb">Fabric Media · August 2026</div>
+<h1 class="disp">ID Max<br />2026 GTM Strategy</h1>
+<div class="rule" style="margin:14px 0"></div>
+<p class="lede" style="max-width:34ch">The launch campaign, the engines that carry it, and what it takes to run.</p>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span></div>
+</section>
+
+<section class="s" data-label="The Moment" data-speaker-notes="First-party files routinely connect at only 30 to 60 percent, and neither side of the match can see why. ID Max closes that gap and proves every match it adds. That combination is what makes this a market blitz rather than a product announcement — the goal is to make the industry feel foolish for not at least testing ID Max when it sets up a campaign.">
+<div class="head">
+<div class="eb">Part one · The opportunity</div>
+<h2 class="ti">The Moment for a Market Blitz</h2>
+<div class="rule"></div>
+</div>
+<div class="cols l">
+<div class="col">
+<div class="stat">30<small>–</small>60<small>%</small></div>
+<p class="cs">Where first-party files routinely connect today — the rest is media that can't be targeted and yield that can't be sold.</p>
+<p class="cs" style="color:var(--accent2)">ID Max benchmark: 40–200% more validated matches.</p>
+</div>
+<div class="col">
+<p class="body">Truthset is bringing trust and transparency to the fuel of a $1 trillion advertising ecosystem.</p>
+<div class="card lit"><div class="ch sm2">The objective</div><p class="cs">Make the industry feel foolish for not at least testing ID Max when setting up campaigns. Create urgency, shift perception, and get dollars flowing where they actually perform.</p></div>
+</div>
+</div>
+<p class="src" style="margin-top:32px">Source: Truthset, ID Max GTM Plan Q4 2026 · internal</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">02</span></div>
+</section>
+
+<section class="s" data-label="Industry Backdrop" data-speaker-notes="Four forces are converging, and none of them are ours. AI platforms throttle data that underperforms. Publishers are on the hook for guaranteed outcomes. CMOs and CFOs are scrutinising every line of the plan. And the industry is migrating off probabilistic targeting toward authenticated signals. Everything is aligning with what Truthset has been building toward.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part one · The opportunity</div>
+<h2 class="ti">The Industry Backdrop</h2>
+<div class="rule"></div>
+</div>
+<div class="g2">
+<div class="card"><div class="ch sm2">AI optimization pressure</div><p class="cs">AI platforms optimize toward performance signals. If validated data consistently outperforms, inaccurate data gets throttled — algorithmically and invisibly.</p></div>
+<div class="card"><div class="ch sm2">Outcome guarantees</div><p class="cs">Publishers and platforms are increasingly on the hook for delivery against demographic and performance commitments. Guaranteed outcomes demand guaranteed inputs.</p></div>
+<div class="card"><div class="ch sm2">Margin compression</div><p class="cs">CMOs and CFOs are scrutinizing every line of the media plan — inaccurate audience data is budget waste.</p></div>
+<div class="card"><div class="ch sm2">Identity transition</div><p class="cs">The industry is migrating away from IP-based and probabilistic targeting toward authenticated, deterministic signals.</p></div>
+</div>
+<p class="body" style="margin-top:36px">Everything is aligning with what Truthset has been building toward — a structural reset.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">03</span></div>
+</section>
+
+<section class="s" data-label="Strategic Logic" data-speaker-notes="The campaign does four jobs at once. It harnesses the macro forces already reshaping the industry to create urgency. It removes friction by meeting buyers where their data already lives. It closes the credibility gap with audit results and lift data. And it keeps a consistent, compounding presence across every channel so the story never goes quiet.">
+<div class="head">
+<div class="eb">Part one · The opportunity</div>
+<h2 class="ti">What the Campaign Has to Do</h2>
+<div class="rule"></div>
+</div>
+<div class="g4">
+<div class="card" style="gap:16px"><div class="lbl">Urgency</div><div class="ch sm2">Create urgency</div><p class="cs">Harness macro forces already reshaping the industry.</p></div>
+<div class="card" style="gap:16px"><div class="lbl">Adoption</div><div class="ch sm2">Make adoption easy</div><p class="cs">In-platform availability removes friction from activation.</p></div>
+<div class="card" style="gap:16px"><div class="lbl">Proof</div><div class="ch sm2">Prove performance</div><p class="cs">Case studies and lift data close the credibility gap.</p></div>
+<div class="card lit" style="gap:16px"><div class="lbl">Consistency</div><div class="ch sm2">Maintain drumbeat</div><p class="cs">Consistent, compounding presence across every channel.</p></div>
+</div>
+<p class="body" style="margin-top:40px">Four jobs, one motion. The engines in part two are how each one gets done every month, not once at launch.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">04</span></div>
+</section>
+
+<section class="s" data-label="ID Max Mechanic" data-speaker-notes="The product is simple enough to draw. Point it at a source and destination file built on email, phone or postal address. It resolves the ID keys between them, maximizes the match by surfacing every durable ID that person and household actually use, and validates every linkage as it resolves. The customer sets the accuracy threshold, so expansion never means dilution.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part one · What we are launching</div>
+<h2 class="ti">ID Max, in One Picture</h2>
+<div class="rule"></div>
+</div>
+<div class="flow">
+<div class="card" style="gap:12px;justify-content:center"><div class="lbl">Source file</div><div class="ch sm2">CRM / first-party</div><p class="cs">Email · phone · postal address</p></div>
+<div class="arw">→</div>
+<div class="card lit" style="gap:12px"><div class="ch sm2" style="text-align:center">ID Max · Truthset mastergraph</div>
+<div class="step"><div class="sn">Resolve</div><p class="sx">The ID keys between the two files — deterministic person and household linkage.</p></div>
+<div class="step"><div class="sn">Maximize</div><p class="sx">Every durable linked ID: all of the person's IDs, plus every adult in the household.</p></div>
+<div class="step"><div class="sn">Validate</div><p class="sx">Data Collective grading, census-anchored. You set the accuracy dial.</p></div>
+</div>
+<div class="arw">→</div>
+<div class="card" style="gap:16px;justify-content:center"><div class="lbl">Destination file</div><div class="ch sm2">Publisher · platform · partner IDs</div>
+<div class="key">
+<p class="cs">Status quo</p>
+<div class="mbar"><i style="width:40%"></i></div>
+<p class="cs" style="color:var(--accent2)">With ID Max</p>
+<div class="mbar on"><i style="width:92%"></i></div>
+<p class="cs">40–200% more matches, every one validated.</p>
+</div>
+</div>
+</div>
+<p class="src" style="margin-top:34px">Source: Truthset, ID Max Positioning &amp; 1-Sheet · internal</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">05</span></div>
+</section>
+
+<section class="s" data-label="North Stars" data-speaker-notes="Four narratives carry the campaign. ID Max is not a better segment — it is accuracy infrastructure for the future of media buying. Human, because every ID maps deterministically to a real person. Validation at scale, because every linkage is graded and census-anchored. Performance, because nothing performs better than the truth. And fuel for innovation, because AI buying is only as good as the data underneath it.">
+<div class="head">
+<div class="eb">Part one · The narrative</div>
+<h2 class="ti">The North Star Narratives</h2>
+<div class="rule"></div>
+</div>
+<div class="g2">
+<div class="card"><div class="ch sm2">Human</div><p class="cs">Every ID is a durable, real ID that maps deterministically to a person or household — not a probabilistic proxy.</p></div>
+<div class="card"><div class="ch sm2">Validation at scale</div><p class="cs">Independently scored, multi-sourced, and widely available — the only identity matching service that validates as it resolves.</p></div>
+<div class="card"><div class="ch sm2">Performance</div><p class="cs">Maximize media dollars because nothing performs better than the truth.</p></div>
+<div class="card"><div class="ch sm2">Fuel for innovation</div><p class="cs">Built for the next generation of AI-powered programmatic.</p></div>
+</div>
+<p class="body" style="margin-top:36px">In a landscape saturated with probabilistic proxies, ID Max is accuracy infrastructure for the future of media buying.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">06</span></div>
+</section>
+
+<section class="s" data-label="Who We Move First" data-speaker-notes="Three tiers, and they reinforce each other. Authenticated publishers first, because one integration exposes ID Max to thousands of advertiser files. Then CDPs and agencies, where a single embed upgrades every customer's every match. Direct brand audits run in parallel as the proof engine — they start immediately, because they are what makes the first two conversations credible.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part one · Who we move</div>
+<h2 class="ti">Three Tiers, One Motion</h2>
+<div class="rule"></div>
+</div>
+<div class="g3">
+<div class="card" style="gap:16px"><div class="lbl">Tier one · one-to-many</div><div class="ch sm2">Authenticated publishers</div><p class="cs">Custom Audiences intake — Pinterest, Snapchat, Reddit, then retail media networks.</p><p class="cs" style="color:var(--accent2)">Every under-matched advertiser file is measurable yield loss across their whole book.</p></div>
+<div class="card" style="gap:16px"><div class="lbl">Tier two · one-to-many</div><div class="ch sm2">CDPs &amp; agencies</div><p class="cs">Platforms whose product is the unified first-party profile, and agencies with DTC-heavy rosters.</p><p class="cs" style="color:var(--accent2)">One embed upgrades every customer's every match.</p></div>
+<div class="card lit" style="gap:16px"><div class="lbl">Tier three · direct proof</div><div class="ch sm2">DTC brands</div><p class="cs">Finserv, insurance, retail, ecommerce and hospitality with identity and transaction data.</p><p class="cs" style="color:var(--accent2)">Fastest to close, and the source of every public case study.</p></div>
+</div>
+<p class="body" style="margin-top:36px">Tier three audits start immediately — they create the proof that opens tiers one and two.</p>
+<p class="src" style="margin-top:20px">Source: Truthset, ID Max GTM Plan Q4 2026 · internal</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">07</span></div>
+</section>
+
+<section class="s" data-label="The Engines" data-speaker-notes="Four engines run the campaign, and community is what connects them. Public relations sets the drumbeat. Content marketing turns executive insight into compounding assets. The creator and analyst network extends distribution through voices the industry already trusts. Industry engagement puts Truthset on the stages where reputations are made. Each engine is scoped in the sections that follow.">
+<div class="head">
+<div class="eb">Part two · The program</div>
+<h2 class="ti">Four Engines, One Campaign</h2>
+<div class="rule"></div>
+</div>
+<div class="g4">
+<div class="card" style="gap:0"><div class="ch sm2 rowhead" style="padding-bottom:14px;border-bottom:2px solid var(--accent)">Public Relations</div>
+<div class="rows"><div class="r">Corporate news</div><div class="r">Partnership drumbeat</div><div class="r" style="border-bottom:0">Proactive outreach</div></div></div>
+<div class="card" style="gap:0"><div class="ch sm2 rowhead" style="padding-bottom:14px;border-bottom:2px solid var(--accent)">Content Marketing</div>
+<div class="rows"><div class="r">Thought leadership</div><div class="r">Research, case studies</div><div class="r">Multimedia approach</div><div class="r" style="border-bottom:0">Paid targeting, direct response</div></div></div>
+<div class="card" style="gap:0"><div class="ch sm2 rowhead" style="padding-bottom:14px;border-bottom:2px solid var(--accent)">Creator, Analyst</div>
+<div class="rows"><div class="r">Monthly feature</div><div class="r">Established network</div><div class="r" style="border-bottom:0">Flexible engagement</div></div></div>
+<div class="card" style="gap:0"><div class="ch sm2 rowhead" style="padding-bottom:14px;border-bottom:2px solid var(--accent)">Industry Engagement</div>
+<div class="rows"><div class="r">Events</div><div class="r">Orgs (CIMM, ANA)</div><div class="r">The Collective</div><div class="r" style="border-bottom:0">The Roadshow</div></div></div>
+</div>
+<div class="adopt"><span class="t">Community</span><span class="d">The connective tissue across all four</span></div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">08</span></div>
+</section>
+
+
+<section class="s light" data-label="Engine One" data-speaker-notes="Engine one is strategic communications — the always-on earned media program that keeps ID Max in the industry conversation between milestones.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part two · Engine one of four</div>
+<div class="dnum">01</div>
+<h2 class="ti">Strategic Communications</h2>
+<div class="rule"></div>
+</div>
+<p class="lede">Sustained visibility is proactive, not reactive.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">09</span></div>
+</section>
+
+<section class="s" data-label="Comms Practices" data-speaker-notes="Four practices run in parallel. Monthly campaigns aligned to launches, wins and partnerships. Rapid response and desksides so breaking news becomes a Truthset quote. Vertical outreach into retail, QSR and CPG trades as well as the ad press. And ongoing intelligence — weekly competitive tracking with quarterly share-of-voice reporting, so the program is measured rather than assumed.">
+<div class="head">
+<div class="eb">Engine one · Practices</div>
+<h2 class="ti">Always-On Earned Media</h2>
+<div class="rule"></div>
+</div>
+<div class="g2">
+<div class="card"><div class="ch sm2">Monthly GTM campaigns</div><p class="cs">Strategically planned media pushes aligned to product launches, client wins, partnerships, and market milestones.</p></div>
+<div class="card"><div class="ch sm2">Rapid response, desksides</div><p class="cs">High-level briefings and always-on reactions to breaking industry news, competitive moves, and market trends that create narrative opportunities.</p></div>
+<div class="card"><div class="ch sm2">Vertical outreach</div><p class="cs">Targeted pitching across broad business, advertising and media trades, as well as vertical publications like retail, QSR and CPG.</p></div>
+<div class="card"><div class="ch sm2">Ongoing intelligence</div><p class="cs">Weekly competitive media tracking, real-time trend monitoring, and quarterly share-of-voice reporting against benchmark.</p></div>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">10</span></div>
+</section>
+
+<section class="s" data-label="The Drumbeat" data-speaker-notes="Five tracks give the year a rhythm. Corporate momentum for company and team news. Platform integrations co-marketed with the ecosystem. Data Collective expansion, revitalised and announced member by member. Original research with CIMM, the ANA and the ARF. And case studies — the track that finally quantifies what validated data is worth.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Engine one · The drumbeat</div>
+<h2 class="ti">Five Tracks, Every Quarter</h2>
+<div class="rule"></div>
+</div>
+<table class="tight">
+<thead><tr><th>Track</th><th>What it carries</th></tr></thead>
+<tbody>
+<tr><td>Corporate momentum</td><td>Company news, product milestones, growth of the team, and executive narratives.</td></tr>
+<tr><td>Platform integrations</td><td>Co-marketing with ecosystem partners highlighting ID Max availability across platforms like PMG, The Trade Desk and Magnite.</td></tr>
+<tr><td>Data Collective expansion</td><td>Revitalize the Data Collective and keep beating the drum on new member additions.</td></tr>
+<tr><td>Original research</td><td>Segment-based stories driving awareness and ABM, with continued collaboration alongside CIMM, the ANA and the ARF.</td></tr>
+<tr><td>Case studies</td><td>Finally quantify the impact of validated data, on the customer's own file.</td></tr>
+</tbody>
+</table>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">11</span></div>
+</section>
+
+<section class="s light" data-label="Engine Two" data-speaker-notes="Engine two is the content engine. Great communications strategies fall short without great content, so this engine turns executive insight into assets that compound.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part two · Engine two of four</div>
+<div class="dnum">02</div>
+<h2 class="ti">Thought Leadership &amp; Content</h2>
+<div class="rule"></div>
+</div>
+<p class="lede">Even great strategy falls short without great content.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">12</span></div>
+</section>
+
+<section class="s" data-label="Content Engine" data-speaker-notes="Six components, all fed from the same monthly capture. Leadership interviews on video. Weekly long-form on owned channels plus bylines in the trades. Long and short-form video cut from the same sessions. Weekly copywriting for executive LinkedIn profiles. Paid amplification against priority accounts. And email nurture to convert the demand the rest creates.">
+<div class="head">
+<div class="eb">Engine two · Components</div>
+<h2 class="ti">The Content Engine</h2>
+<div class="rule"></div>
+</div>
+<div class="g3">
+<div class="card"><div class="ch sm2">Executive voice, vision</div><p class="cs">Monthly video interviews with leadership to capture insights, perspectives and expertise for multi-channel development.</p></div>
+<div class="card"><div class="ch sm2">Editorial thought leadership</div><p class="cs">Weekly long-form content across owned channels, plus executive bylines placed in trades like AdExchanger and MediaPost.</p></div>
+<div class="card"><div class="ch sm2">Always-on video</div><p class="cs">Transform executive perspectives into long-form and short-form video, and drive ongoing thought leadership.</p></div>
+<div class="card"><div class="ch sm2">Social advocacy</div><p class="cs">Weekly copywriting for executive LinkedIn profiles and company channels to maintain a consistent presence.</p></div>
+<div class="card"><div class="ch sm2">Paid targeting, amplification</div><p class="cs">Strategic investment on LinkedIn and YouTube Shorts to ensure priority accounts see — and act on — key messaging.</p></div>
+<div class="card"><div class="ch sm2">Email nurture</div><p class="cs">Capture demand through downloadable assets and nurture priority audiences with value-driven content.</p></div>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">13</span></div>
+</section>
+
+<section class="s" data-label="One Conversation" data-speaker-notes="One thirty-minute conversation becomes editorial, video, social and more. AI-powered systems do the converting; the orchestration is what matters — every asset is mapped to a stage of the buyer journey, so the flywheel compounds instead of just producing volume. The same infrastructure powers co-marketing for ecosystem partners on a monthly drumbeat.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Engine two · How it compounds</div>
+<h2 class="ti">One Conversation, Many Assets</h2>
+<div class="rule"></div>
+</div>
+<div class="cols l">
+<div class="col">
+<div class="stat">30<small>min</small></div>
+<p class="cs">One discussion, converted into editorial, video, social and more.</p>
+<p class="cs" style="color:var(--accent2)">Every asset mapped to a stage of the buyer journey.</p>
+</div>
+<div class="col" style="gap:0">
+<div class="nrow"><span class="n">Awareness</span><span class="t">Short-form video and social put the claim in front of the market</span></div>
+<div class="nrow"><span class="n">Credibility</span><span class="t">Bylines and long-form editorial in the trades buyers read</span></div>
+<div class="nrow"><span class="n">Proof</span><span class="t">Research and case studies built on real audit results</span></div>
+<div class="nrow"><span class="n">Conversion</span><span class="t">Gated assets, nurture and partner co-marketing on a monthly beat</span></div>
+</div>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">14</span></div>
+</section>
+
+<section class="s light" data-label="Engine Three" data-speaker-notes="Engine three extends distribution through the voices the industry already trusts, rather than buying reach outright.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part two · Engine three of four</div>
+<div class="dnum">03</div>
+<h2 class="ti">Creator &amp; Analyst Community</h2>
+<div class="rule"></div>
+</div>
+<p class="lede">Borrowed trust travels further than bought reach.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">15</span></div>
+</section>
+
+<section class="s" data-label="Creator Network" data-speaker-notes="A curated network turns owned insight into an ecosystem-wide narrative advantage. Four established voices cover the whole target: TV and publisher tastemakers, the industry's most-read newsletter, the independent authority for brands and agencies, and the centre of adtech itself. Engagement stays flexible so we can rotate voices rather than lock into one.">
+<div class="head">
+<div class="eb">Engine three · The network</div>
+<h2 class="ti">Voices the Industry Already Trusts</h2>
+<div class="rule"></div>
+</div>
+<div class="g4">
+<div class="card" style="gap:14px"><div class="ch sm2">TV[REV], The Measure</div><p class="cs">Alan Wolk, Jon Lafayette and other TV tastemakers.</p></div>
+<div class="card" style="gap:14px"><div class="ch sm2">ESHAP</div><p class="cs">Evan Shapiro's highly-read newsletter and LinkedIn following.</p></div>
+<div class="card" style="gap:14px"><div class="ch sm2">Next in Media</div><p class="cs">Mike Shields' Substack — independent authority for brands and agencies.</p></div>
+<div class="card" style="gap:14px"><div class="ch sm2">Marketecture, ATG</div><p class="cs">Ari Paparo and other influencers situated at the centre of adtech.</p></div>
+</div>
+<p class="body" style="margin-top:36px">Scales reach and authority with every conversation, while keeping budgets flexible and enabling rotation across high-impact voices.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">16</span></div>
+</section>
+
+<section class="s light" data-label="Engine Four" data-speaker-notes="Engine four is industry engagement — the stages, awards and partner events where decision-makers gather and reputations are forged.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part two · Engine four of four</div>
+<div class="dnum">04</div>
+<h2 class="ti">Industry Engagement</h2>
+<div class="rule"></div>
+</div>
+<p class="lede">Attendance is not presence. Presence is engineered.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">17</span></div>
+</section>
+
+<section class="s" data-label="Engagement Practices" data-speaker-notes="Three practices, one filter: return on every interaction. Proactive pitching for executive speaking slots at tier-one events. End-to-end awards management, from deadlines to the narrative that wins. And Truthset Live as a touring format — the keynote, the live demo and the partner voices taken to influential audiences repeatedly, rather than produced once for a single stage.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Engine four · Practices</div>
+<h2 class="ti">From Attendance to Influence</h2>
+<div class="rule"></div>
+</div>
+<div class="cols l">
+<div class="col">
+<div class="stat">200<small>+</small></div>
+<p class="cs">Annual opportunities tracked, prioritized down to those that deliver the highest strategic value for the investment.</p>
+</div>
+<div class="col" style="gap:12px">
+<div class="card"><div class="ch sm2">Speaking opportunities</div><p class="cs">Executive slots pitched at tier-one events: CES, Cannes Lions, Advertising Week, ANA, CIMM and IAB. Plus advisory on sponsorships.</p></div>
+<div class="card"><div class="ch sm2">Awards strategy</div><p class="cs">End-to-end management, from tracking deadlines to the narrative that differentiates Truthset.</p></div>
+<div class="card lit"><div class="ch sm2">Truthset Live, on the road</div><p class="cs">One produced format — keynote, live demo, partner and analyst voices — taken to influential audiences instead of a single stage.</p></div>
+</div>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">18</span></div>
+</section>
+
+<section class="s" data-label="2026 Calendar" data-speaker-notes="Four anchors across the year. Possible in April. Cannes in June. Advertising Week in October, alongside the launch push. Then Truthset Live goes on the road through Q4 — the same produced format, repeated in front of agency and partner audiences, which is where the case studies get walked into the rooms that buy.">
+<div class="head">
+<div class="eb">Engine four · The year</div>
+<h2 class="ti">The 2026 Anchors</h2>
+<div class="rule"></div>
+</div>
+<div class="tl" style="grid-template-columns:repeat(4,1fr);gap:44px">
+<div><div class="stepn">April</div><div class="bar"></div><div class="st">Possible</div><p class="sd">Presence and desksides ahead of the launch quarter.</p></div>
+<div><div class="stepn">June</div><div class="bar"></div><div class="st">Cannes Lions</div><p class="sd">Executive visibility and partner conversations at the top of the market.</p></div>
+<div><div class="stepn">October</div><div class="bar"></div><div class="st">Advertising Week</div><p class="sd">The launch stage — timed to the ID Max announcement and the benchmark report.</p></div>
+<div><div class="stepn">Q4</div><div class="bar"></div><div class="st">Truthset Live, on the road</div><p class="sd">The produced format taken to agency and partner audiences, carrying the audit results with it.</p></div>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">19</span></div>
+</section>
+
+<section class="s" data-label="Programs Mapped" data-speaker-notes="Truthset's own marketing plan has seven programs, and six of them already live inside the four engines — the Challenge is the call to action every engine drives, the benchmark report is the research track, trade PR and bylines are the comms practices, ABM is the paid layer, the webinars are the partner program, and the case-study engine is the proof track. Marketplace co-marketing joins the partnership drumbeat. Engines three and four are what the program adds on top: distribution through voices the industry trusts, and the stages Truthset should be standing on.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part two · The program</div>
+<h2 class="ti">Seven Programs, Inside Four Engines</h2>
+<div class="rule"></div>
+</div>
+<table class="tighter">
+<thead><tr><th>Truthset's program</th><th>Engine</th><th>Where it runs</th></tr></thead>
+<tbody>
+<tr><td>The ID Max Challenge</td><td><span class="pill">01 · 02</span></td><td>The one call to action every engine drives.</td></tr>
+<tr><td>Benchmark report</td><td><span class="pill">01</span></td><td>The original-research track; launch-week anchor.</td></tr>
+<tr><td>Trade PR, analysts, bylines</td><td><span class="pill">01 · 02</span></td><td>Monthly campaigns, desksides, vertical outreach.</td></tr>
+<tr><td>LinkedIn ABM</td><td><span class="pill">02</span></td><td>Paid targeting against the named-account list.</td></tr>
+<tr><td>Marketplace co-marketing</td><td><span class="pill">01</span></td><td>The partnership drumbeat, with the platforms.</td></tr>
+<tr><td>Two webinars</td><td><span class="pill">02</span></td><td>The partner program's virtual events.</td></tr>
+<tr><td>Case-study engine</td><td><span class="pill">01</span></td><td>The case-studies track, 30 days from close.</td></tr>
+</tbody>
+</table>
+<div style="display:flex;align-items:baseline;gap:40px;margin-top:26px">
+<p class="sm" style="flex:1">Engines three and four have no counterpart in the Q4 plan — they are what the program adds.</p>
+<p class="src">Source: ID Max GTM Plan §9</p>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">20</span></div>
+</section>
+
+<section class="s" data-label="The Proof Loop" data-speaker-notes="The campaign never argues the claim — it demonstrates it. A prospect runs ID Max on a real source and destination pair in their own environment. Within days they get a validated lift report: baseline, ID Max match rate, and a grade on every added linkage. That report converts to usage, and it becomes the case study that feeds the drumbeat. Every engine points at this one act.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part three · The mechanism</div>
+<h2 class="ti">The Campaign Is the Audit</h2>
+<div class="rule"></div>
+</div>
+<div class="g3">
+<div class="card" style="gap:16px"><div class="lbl">Step one</div><div class="ch sm2">Run your file</div><p class="cs">A real source and destination pair, up to 250K records, in the customer's own warehouse or intake. No data leaves their environment.</p></div>
+<div class="card" style="gap:16px"><div class="lbl">Step two</div><div class="ch sm2">See your validated lift</div><p class="cs">A lift report within days: baseline match rate, ID Max match rate, and a validation grade on every added linkage.</p></div>
+<div class="card lit" style="gap:16px"><div class="lbl">Step three</div><div class="ch sm2">Go live, pay per use</div><p class="cs">Convert on the file they just watched improve — through the marketplace they already buy through.</p></div>
+</div>
+<p class="body" style="margin-top:36px">Every engine drives one call to action, and every completed audit feeds the case-study track that makes the next one easier.</p>
+<p class="src" style="margin-top:20px">Source: Truthset, ID Max GTM Plan Q4 2026 · internal</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">21</span></div>
+</section>
+
+<section class="s" data-label="The Team" data-speaker-notes="The bench that runs it. Strategy and creative direction, content and business development, communications, three established industry voices for the creator engine, editorial support for executive voice development, and industry engagement.">
+<div class="head">
+<div class="eb">Part three · The bench</div>
+<h2 class="ti">Expand Your Talent</h2>
+<div class="rule"></div>
+</div>
+<div class="g4">
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Geoff Katz</div><div class="rl">Strategic advisor, creative maestro</div></div></div>
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Sam Khoury</div><div class="rl">Content strategy, GTM, biz dev</div></div></div>
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Ryan Walker</div><div class="rl">Communications specialist</div></div></div>
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Mike Shields</div><div class="rl">Content, creator, analyst</div></div></div>
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Jack Neff</div><div class="rl">Content, creator, analyst</div></div></div>
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Jon Lafayette</div><div class="rl">Content, creator, analyst</div></div></div>
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Oriana Schwindt</div><div class="rl">Editorial support, voice development</div></div></div>
+<div class="card" style="gap:12px"><div class="who"><div class="nm">Jessika Walsten</div><div class="rl">Industry engagement</div></div></div>
+</div>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">22</span></div>
+</section>
+
+<section class="s" data-label="Investment" data-speaker-notes="Three levels, and every one of them runs all four engines — what changes is how often. Level one is a quarterly rhythm: one campaign beat, one capture, one research moment, one Truthset Live stop. Level two moves to monthly across campaigns, capture, creator features and partner co-marketing. Level three is weekly editorial and social with always-on rapid response, the full creator rotation and the Truthset Live tour. Fees are scoped against the level chosen, not ahead of it.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part three · What it costs</div>
+<h2 class="ti">Three Levels of Investment</h2>
+<div class="rule"></div>
+</div>
+<div class="g3">
+<div class="card" style="gap:16px"><div class="lbl">Level one</div><div class="ch sm2">Quarterly cadence</div><p class="cs">One campaign beat, one executive capture and one research moment per quarter. One Truthset Live stop. Share-of-voice reported quarterly.</p><p class="cs" style="color:var(--accent2)">All four engines, quarterly.</p></div>
+<div class="card" style="gap:16px"><div class="lbl">Level two</div><div class="ch sm2">Monthly cadence</div><p class="cs">Monthly GTM campaigns, monthly executive capture and creator feature, monthly partner co-marketing. Two Truthset Live stops.</p><p class="cs" style="color:var(--accent2)">All four engines, monthly.</p></div>
+<div class="card lit" style="gap:16px"><div class="lbl">Level three</div><div class="ch sm2">Weekly cadence</div><p class="cs">Weekly editorial and social, always-on rapid response, the full creator rotation, the awards program and the Truthset Live tour.</p><p class="cs" style="color:var(--accent2)">All four engines, weekly.</p></div>
+</div>
+<p class="sm" style="margin-top:36px">Every level runs all four engines — the variable is cadence, not coverage. Fees and media are scoped against the level selected, and success metrics are agreed with it.</p>
+<div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">23</span></div>
+</section>
+
+<section class="s light" data-label="Next Steps" data-speaker-notes="Three steps. Agree the level and the engines in scope. Confirm the launch-month anchors so October is booked rather than hoped for. Then we come back with a costed program and the metrics we will report against.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Part three · From here</div>
+<h2 class="ti">Next Steps</h2>
+<div class="rule"></div>
+</div>
+<div class="cols l">
+<div class="col">
+<p class="body">Pick a level, confirm the launch anchors, and we come back with a costed program against it.</p>
+<div style="padding-top:16px"><truthset-mark h="34" word="var(--ink)" set="var(--accent)"></truthset-mark></div>
+</div>
+<div class="col" style="gap:0">
+<div class="nrow"><span class="n">01</span><span class="t">Today — agree the cadence: quarterly, monthly or weekly</span></div>
+<div class="nrow"><span class="n">02</span><span class="t">Next — confirm the October anchors and the benchmark research</span></div>
+<div class="nrow"><span class="n">03</span><span class="t">Then — costed program, with the metrics we report against</span></div>
+</div>
+</div>
+<div class="foot"><span class="tag">Fabric Media · August 2026</span><span class="pg">24</span></div>
+</section>
+
+<section class="s" data-label="Appendix" data-speaker-notes="Two reference slides follow, both drawn from Truthset's internal ID Max documents.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Appendix</div>
+<h2 class="ti">For Reference</h2>
+<div class="rule"></div>
+</div>
+<p class="lede">Product substance and the Q4 sequence, below today's conversation.</p>
+<div class="foot"><span class="tag">Not in scope for today</span><span class="pg">A</span></div>
+</section>
+
+<section class="s" data-label="ID Max at a Glance" data-speaker-notes="The three product pillars as Truthset states them. Maximize: the mastergraph expands any key into the full set of durable IDs for that person and household. Validate: every linkage is graded against the Data Collective and anchored to census. Control: either side of the match sets the validation threshold, and it runs where the data already lives.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Appendix · Product substance</div>
+<h2 class="ti">ID Max at a Glance</h2>
+<div class="rule"></div>
+</div>
+<div class="g3">
+<div class="card" style="gap:16px"><div class="lbl">Pillar one</div><div class="ch sm2">Maximize</div><p class="cs">The mastergraph expands any email, phone or postal key into the full set of durable IDs for that person and household.</p><p class="cs" style="color:var(--accent2)">40–200% validated match-rate improvement.</p></div>
+<div class="card" style="gap:16px"><div class="lbl">Pillar two</div><div class="ch sm2">Validate</div><p class="cs">Every linkage is graded against the Data Collective and anchored to census. No linkage ships unverified.</p><p class="cs" style="color:var(--accent2)">Nothing modeled to hit a match-rate goal.</p></div>
+<div class="card" style="gap:16px"><div class="lbl">Pillar three</div><div class="ch sm2">Control</div><p class="cs">Either side of the match sets the validation threshold and sees exactly what was traded for reach.</p><p class="cs" style="color:var(--accent2)">Runs in Snowflake, Databricks and AWS.</p></div>
+</div>
+<p class="src" style="margin-top:32px">Source: Truthset, ID Max Positioning &amp; Messaging, August 2026 · internal</p>
+<div class="foot"><span class="tag">Appendix</span><span class="pg">A1</span></div>
+</section>
+
+<section class="s" data-label="Q4 Sequence" data-speaker-notes="Truthset's own Q4 sequence, for alignment. September is pre-launch: design-partner audits, marketplace listings submitted, materials final. October is launch: press, the benchmark report, the site, and the demand-side webinar. November proves and converts: sell-side webinar, first case studies, marketplace listings live. December scales into peak season and plans 2027.">
+<div class="glow"></div>
+<div class="head">
+<div class="eb">Appendix · Truthset's Q4</div>
+<h2 class="ti">The Launch Sequence</h2>
+<div class="rule"></div>
+</div>
+<div class="tl" style="grid-template-columns:repeat(4,1fr);gap:44px">
+<div><div class="stepn">September</div><div class="bar"></div><div class="st">Pre-launch</div><p class="sd">Design-partner audits harden the lift range. Marketplace listings submitted. Positioning, 1-sheet and sales deck final.</p></div>
+<div><div class="stepn">October</div><div class="bar"></div><div class="st">Launch</div><p class="sd">Press exclusive, benchmark report, site live with the match-rate calculator, demand-side webinar.</p></div>
+<div><div class="stepn">November</div><div class="bar"></div><div class="st">Prove &amp; convert</div><p class="sd">Sell-side webinar, first two case studies, marketplace listings live with co-marketed launches.</p></div>
+<div><div class="stepn">December</div><div class="bar"></div><div class="st">Scale &amp; plan</div><p class="sd">Peak-season retail and ecommerce proof points, then the 2027 plan.</p></div>
+</div>
+<p class="src" style="margin-top:32px">Source: Truthset, ID Max Go-to-Market Plan Q4 2026 · internal</p>
+<div class="foot"><span class="tag">Appendix</span><span class="pg">A2</span></div>
+</section>
+
+</deck-stage>
+<script src="ds/truthset-mark.js"></script>
+<script src="deck-stage.js"></script>
+<script>
+const looks = document.getElementById('looks');
+const KEY = 'ts-deck-look';
+function setLook(p){
+  document.documentElement.dataset.pal = p;
+  looks.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
+  try { localStorage.setItem(KEY, p); } catch (e) {}
+}
+looks.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLook(b.dataset.p); });
+let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+if (saved && ['a','b','c'].includes(saved)) setLook(saved);
+</script>
+</body>
+</html>
