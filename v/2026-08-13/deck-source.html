@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pal="b">
+<html lang="en" data-pal="a">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -116,13 +116,15 @@ th:last-child,td:last-child{padding-right:0}
 .who .rl{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.08em;color:var(--accent2);line-height:1.35}
 table.tight td{padding-top:15px;padding-bottom:15px}
 .rowhead{min-height:79px}
-table.tighter td{padding-top:9px;padding-bottom:9px}
+table.tighter td{padding-top:7px;padding-bottom:7px}
+table.tighter th{padding-bottom:12px}
+table.tighter td:first-child{font-size:var(--type-small)}
 </style>
 </head>
 <body>
 <div id="looks">
-<button data-p="a" aria-pressed="false">A · Verified</button>
-<button data-p="b" aria-pressed="true">B · Deep Teal</button>
+<button data-p="a" aria-pressed="true">A · Verified</button>
+<button data-p="b" aria-pressed="false">B · Deep Teal</button>
 <button data-p="c" aria-pressed="false">C · Signal</button>
 </div>
 <deck-stage width="1920" height="1080">
@@ -500,7 +502,7 @@ Sources: Truthset, ID Max GTM Plan Q4 2026 (internal) section 9, mapped onto the
 <div class="rule"></div>
 </div>
 <table class="tighter">
-<thead><tr><th>Truthset's program</th><th>Engine</th><th>Where it runs</th></tr></thead>
+<thead><tr><th>Program</th><th>Engine</th><th>Where it runs</th></tr></thead>
 <tbody>
 <tr><td>The ID Max Challenge</td><td><span class="pill">01 · 02</span></td><td>The one call to action every engine drives.</td></tr>
 <tr><td>Benchmark report</td><td><span class="pill">01</span></td><td>The original-research track; launch-week anchor.</td></tr>
@@ -509,12 +511,11 @@ Sources: Truthset, ID Max GTM Plan Q4 2026 (internal) section 9, mapped onto the
 <tr><td>Marketplace co-marketing</td><td><span class="pill">01</span></td><td>The partnership drumbeat, with the platforms.</td></tr>
 <tr><td>Two webinars</td><td><span class="pill">02</span></td><td>The partner program's virtual events.</td></tr>
 <tr><td>Case-study engine</td><td><span class="pill">01</span></td><td>The case-studies track, 30 days from close.</td></tr>
+<tr><td>Creator network</td><td><span class="pill q">03</span></td><td>No counterpart in the plan — the program adds it.</td></tr>
+<tr><td>Stages, awards, Truthset Live</td><td><span class="pill q">04</span></td><td>No counterpart in the plan — the program adds it.</td></tr>
 </tbody>
 </table>
-<div style="display:flex;align-items:baseline;gap:40px;margin-top:26px">
-<p class="sm" style="flex:1">Engines three and four have no counterpart in the Q4 plan — they are what the program adds.</p>
-<p class="src">Source: ID Max GTM Plan §9</p>
-</div>
+<p class="src" style="margin-top:20px">Seven programs from the Q4 plan · Source: ID Max GTM Plan §9</p>
 <div class="foot"><span class="tag">Better data. Better outcomes.</span><span class="pg">20</span></div>
 </section>
 
@@ -654,7 +655,7 @@ Sources: Truthset, ID Max GTM Plan Q4 2026 (internal) section 10.">
 <script src="deck-stage.js"></script>
 <script>
 const looks = document.getElementById('looks');
-const KEY = 'ts-deck-look';
+const KEY = 'ts-deck-look-v2';
 function setLook(p){
   document.documentElement.dataset.pal = p;
   looks.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
