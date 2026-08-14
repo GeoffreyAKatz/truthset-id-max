@@ -63,6 +63,9 @@ Two traps that have already cost hours, both written up in the project's
   means rewriting both the notes and the `Sources:` line.
 - **No em dashes.** Colon where what follows explains what precedes, comma for a
   parenthetical, `|` for a label and its value.
+- **Typographic apostrophes and quote marks only.** `’` and `“ ”`, never the
+  straight ASCII forms, in slide copy and in speaker notes. The test run fails
+  the deck if a straight one appears.
 - **The notes drawer opens by default in preview.** The transform strips
   `tb-nc` from `<body>` and starts the toggle on "Done editing". The drawer is
   hidden on the sort screen either way, and `--tb-band-bot` already accounts for
