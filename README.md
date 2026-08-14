@@ -13,12 +13,16 @@ dependencies, no framework. Fabric Media, August 2026.
 
 ## Wiring it to Netlify (once)
 
-1. Push this repo to GitHub (private).
-2. Netlify → **Add new site → Import an existing project** → pick the repo.
-3. **Build command:** leave empty. **Publish directory:** `.`
-4. Deploy, then **Site configuration → Change site name** →
-   `truthset-id-max-gtm` — the site lands at
-   `https://truthset-id-max-gtm.netlify.app`.
+Repo: `github.com/GeoffreyAKatz/truthset-id-max`
+Site: `app.netlify.com/projects/truthset-id-max-gtm` → `https://truthset-id-max-gtm.netlify.app`
+
+1. Netlify → the `truthset-id-max-gtm` project → **Site configuration → Build &
+   deploy → Link repository** → pick `GeoffreyAKatz/truthset-id-max`.
+2. **Build command:** leave empty. **Publish directory:** `.`
+3. Branch to deploy: `main`.
+
+After that a push to `main` is the deploy. Push to any other branch for a deploy
+preview on its own URL, which is the review gate before the live site moves.
 
 After that, every push to `main` redeploys. Push to any other branch and Netlify
 builds a deploy preview on its own URL, which is the review gate before the live
